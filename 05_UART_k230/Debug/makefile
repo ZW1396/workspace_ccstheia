@@ -18,7 +18,6 @@ ORDERED_OBJS += \
 "./step_motor.o" \
 "./timer.o" \
 "./uart.o" \
-"./uart_vofa.o" \
 $(GEN_CMDS__FLAG) \
 -Wl,-ldevice.cmd.genlibs \
 -Wl,-llibc.a \
@@ -149,8 +148,8 @@ all: $(OBJS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(GEN_MISC_FILES__QUOTED)$(GEN_FILES__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "delay.o" "empty.o" "ti_msp_dl_config.o" "startup_mspm0g350x_ticlang.o" "pid_demo.o" "step_motor.o" "timer.o" "uart.o" "uart_vofa.o" 
-	-$(RM) "delay.d" "empty.d" "ti_msp_dl_config.d" "startup_mspm0g350x_ticlang.d" "pid_demo.d" "step_motor.d" "timer.d" "uart.d" "uart_vofa.d" 
+	-$(RM) "delay.o" "empty.o" "ti_msp_dl_config.o" "startup_mspm0g350x_ticlang.o" "pid_demo.o" "step_motor.o" "timer.o" "uart.o" 
+	-$(RM) "delay.d" "empty.d" "ti_msp_dl_config.d" "startup_mspm0g350x_ticlang.d" "pid_demo.d" "step_motor.d" "timer.d" "uart.d" 
 	-@echo 'Finished clean'
 	-@echo ' '
 

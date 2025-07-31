@@ -1,14 +1,15 @@
 #include "uart.h"
 #include "ti_msp_dl_config.h"
 #include "step_motor.h"
+#include "pid_demo.h"
 
-volatile UART_RxData uart_rx_data;
-uint8_t rx_data;
-//                                帧头(2)            x(2)                 y(x)       校验     帧尾(2)
-volatile uint8_t rx_order[] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xFF, 0xFA};
 
-volatile  uint8_t last_data = 0x00;
-volatile uint8_t pt = 0x00;
+
+volatile uint8_t rx_order[9];
+volatile uint8_t pt = 0;
+volatile uint8_t frame_started = 0;
+volatile UART_Data uart_data = {0};
+
 
 
 
@@ -30,31 +31,32 @@ void send_str(UART_Regs *uart, uint8_t * data)
     }
 }
 
-void UART0_rx_dataframe()
-{
-    rx_data = DL_UART_receiveData(UART_0_INST);
-    if(last_data == rx_data && rx_data == 0xAA)
-    {
-        pt = 2;
-        rx_order[0] = 0xAA;
-        rx_order[1] = 0xAA;
-    }
-    else if(last_data == rx_data && rx_data == 0xFF)
-    {
-        if(rx_order[2] + rx_order[3] + rx_order[4] + rx_order[5] == rx_order[6])
-        {
-            uart_rx_data.x = (rx_order[2] << 8) | rx_order[3];
-            uart_rx_data.y = (rx_order[4] << 8) | rx_order[5];      
-        }
-    }
-    else 
-    {
+void UART0_rx_dataframe() {
+    uint8_t rx_data = DL_UART_receiveData(UART_0_INST);
+    
+    // 直接按顺序填充到 rx_order，不跳过帧头
+    if (pt < 9) {
         rx_order[pt] = rx_data;
-        pt ++;
-        pt %= 9;
+        pt++;
+    } else {
+        pt = 0;  // 缓冲区满后重置
     }
-    last_data = rx_data;
-
+    
+    // 检查是否收到完整帧（0xAA 0xAA ... 0xFF 0xFF）
+    if (pt == 9) {
+        // 验证帧头和帧尾
+        if (rx_order[0] == 0xAA && rx_order[1] == 0xAA && 
+            rx_order[7] == 0xFF && rx_order[8] == 0xFF) {
+            // 计算校验和（假设校验和是 rx_order[2]~rx_order[5] 的和）
+            uint8_t checksum = (rx_order[2] + rx_order[3] + rx_order[4] + rx_order[5]) % 256;
+            if (checksum == rx_order[6]) {
+                // 解析数据（高位在前）
+                uart_data.x = (rx_order[2] << 8) | rx_order[3];  // rx_order[2]是高位
+                uart_data.y = (rx_order[4] << 8) | rx_order[5];  // rx_order[4]是高位
+            }
+        }
+        pt = 0;  // 处理完成后重置指针
+    }
 }
 
 
@@ -66,6 +68,7 @@ void UART_0_INST_IRQHandler(void)
     {
         case DL_UART_IIDX_RX://如果是接收中断
             UART0_rx_dataframe();
+
             break;
 
         default://其他的串口中断

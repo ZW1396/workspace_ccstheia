@@ -35,21 +35,10 @@
 #include "delay.h"
 #include "pid_demo.h"
 #include "uart.h"
-#include "uart_vofa.h"
 
-extern struct STEP_MOTOR step_motor_lr;
-extern struct STEP_MOTOR step_motor_ud;
-extern volatile UART_RxData uart_rx_data;
 
-void pid_formula_positional(PID_T *pid);
-void vofa_draw_graphical(uint8_t _dataflag);
-void pid_out_limit(PID_T * _tpPID);
 
-#define PID_X  1
-#define PID_Y  2
 
-PID_T g_tXPID = {0.2, 0.1,0.1,160,0,0,1000,0,0,0,0,0,0}; // x轴PID
-PID_T g_tYPID = {-0.2, -0.1,-0.1,120,0,0,1000,0,0,0,0,0,0}; // y轴PID
 int main(void)
 {
     SYSCFG_DL_init();
@@ -78,19 +67,10 @@ int main(void)
         // delay_ms(2000);
         // step_motor_lr.remain_steps = -500;
         // delay_ms(2000);
-        
-        g_tXPID.current = uart_rx_data.x;
-        g_tYPID.current = uart_rx_data.y;
-        pid_formula_positional(&g_tXPID);
-        pid_formula_positional(&g_tYPID);
-        pid_out_limit(&g_tYPID);
-        pid_out_limit(&g_tXPID);
-        step_motor_lr.remain_steps = (int)(g_tXPID.out);
-        step_motor_ud.remain_steps = (int)(g_tYPID.out);
-        vofa_draw_graphical(PID_X);
-        vofa_draw_graphical(PID_Y);
-        // 可适当延时
-        delay_ms(50);
+
+
+
+
 
     }
 }

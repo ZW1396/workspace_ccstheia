@@ -9,13 +9,11 @@ void send_char(UART_Regs *uart, uint8_t data);
 //发送字符串
 void send_str(UART_Regs *uart, uint8_t * data);
 
+
 typedef struct {
-    uint8_t x;
-    uint8_t y;
-} UART_RxData;
+    uint16_t x;
+    uint16_t y;
+} UART_Data;
 
-// uint8_t uart_get_x(void);
-// uint8_t uart_get_y(void);
-
-extern volatile UART_RxData uart_rx_data;
+extern volatile UART_Data uart_data; 
 #endif

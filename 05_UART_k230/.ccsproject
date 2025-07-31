@@ -13,6 +13,6 @@
 	<activeTargetConfiguration value="targetConfigs/MSPM0G3507.ccxml"/>
 	<isTargetConfigurationManual value="false"/>
 	<sourceLookupPath value="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib"/>
-	<origin value="C:/Users/zhouw/Downloads/天猛星资料/code/05_UART_k230/05_UART_k230"/>
+	<origin value="C:/Users/zhouw/Downloads/workspace_ccstheia-main/workspace_ccstheia-main/05_UART_k230"/>
 	<filesToOpen value="README.md,empty.syscfg"/>
 </projectOptions>

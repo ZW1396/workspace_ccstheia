@@ -6,7 +6,6 @@
 "./step_motor.o"
 "./timer.o"
 "./uart.o"
-"./uart_vofa.o"
 -l"./device_linker.cmd"
 -ldevice.cmd.genlibs
 -llibc.a

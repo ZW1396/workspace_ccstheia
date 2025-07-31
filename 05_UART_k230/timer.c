@@ -1,13 +1,31 @@
 #include "ti_msp_dl_config.h"
 #include "step_motor.h"
-
+#include "pid_demo.h"
+#include "uart.h"
 extern struct STEP_MOTOR step_motor_lr;
 extern struct STEP_MOTOR step_motor_ud;
+extern volatile UART_Data uart_data; 
+PID_T g_tXPID = {-0.05, 0,0,160,0,0,100,0,0,0,0,0,0}; // x轴PID
+PID_T g_tYPID = {0.05, 0,0,120,0,0,100,0,0,0,0,0,0}; // y轴PID
 
+
+
+void pid_out_limit(PID_T * _tpPID);
+
+void pid_closeloop_motor(float _left_target, float _right_target);
 void TIMG0_IRQHandler()
 {
     switch (DL_TimerG_getPendingInterrupt(TIMER_0_INST)) {
         case DL_TIMER_IIDX_ZERO:
+
+
+        g_tXPID.current = uart_data.x;
+        g_tYPID.current = uart_data.y;
+        pid_closeloop_motor(g_tXPID.current, g_tYPID.current);
+        step_motor_lr.remain_steps=g_tXPID.out;
+        step_motor_ud.remain_steps=g_tYPID.out;
+
+
         if(step_motor_lr.remain_steps > 0)
         {
             step(&step_motor_lr, 1);

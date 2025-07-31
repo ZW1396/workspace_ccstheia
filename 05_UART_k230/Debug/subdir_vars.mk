@@ -16,8 +16,7 @@ C:/ti/mspm0_sdk_2_05_01_00/source/ti/devices/msp/m0p/startup_system_files/ticlan
 ../pid_demo.c \
 ../step_motor.c \
 ../timer.c \
-../uart.c \
-../uart_vofa.c 
+../uart.c 
 
 GEN_CMDS += \
 ./device_linker.cmd 
@@ -35,8 +34,7 @@ C_DEPS += \
 ./pid_demo.d \
 ./step_motor.d \
 ./timer.d \
-./uart.d \
-./uart_vofa.d 
+./uart.d 
 
 GEN_OPTS += \
 ./device.opt 
@@ -49,8 +47,7 @@ OBJS += \
 ./pid_demo.o \
 ./step_motor.o \
 ./timer.o \
-./uart.o \
-./uart_vofa.o 
+./uart.o 
 
 GEN_MISC_FILES += \
 ./device.cmd.genlibs \
@@ -65,8 +62,7 @@ OBJS__QUOTED += \
 "pid_demo.o" \
 "step_motor.o" \
 "timer.o" \
-"uart.o" \
-"uart_vofa.o" 
+"uart.o" 
 
 GEN_MISC_FILES__QUOTED += \
 "device.cmd.genlibs" \
@@ -81,8 +77,7 @@ C_DEPS__QUOTED += \
 "pid_demo.d" \
 "step_motor.d" \
 "timer.d" \
-"uart.d" \
-"uart_vofa.d" 
+"uart.d" 
 
 GEN_FILES__QUOTED += \
 "device_linker.cmd" \
@@ -97,8 +92,7 @@ C_SRCS__QUOTED += \
 "../pid_demo.c" \
 "../step_motor.c" \
 "../timer.c" \
-"../uart.c" \
-"../uart_vofa.c" 
+"../uart.c" 
 
 SYSCFG_SRCS__QUOTED += \
 "../empty.syscfg" 
