@@ -1,0 +1,106 @@
+################################################################################
+# Automatically-generated file. Do not edit!
+################################################################################
+
+SHELL = cmd.exe
+
+# Add inputs and outputs from these tool invocations to the build variables 
+SYSCFG_SRCS += \
+../empty.syscfg 
+
+C_SRCS += \
+../delay.c \
+../empty.c \
+./ti_msp_dl_config.c \
+C:/ti/mspm0_sdk_2_05_01_00/source/ti/devices/msp/m0p/startup_system_files/ticlang/startup_mspm0g350x_ticlang.c \
+../pid_demo.c \
+../step_motor.c \
+../timer.c \
+../uart.c \
+../uart_vofa.c 
+
+GEN_CMDS += \
+./device_linker.cmd 
+
+GEN_FILES += \
+./device_linker.cmd \
+./device.opt \
+./ti_msp_dl_config.c 
+
+C_DEPS += \
+./delay.d \
+./empty.d \
+./ti_msp_dl_config.d \
+./startup_mspm0g350x_ticlang.d \
+./pid_demo.d \
+./step_motor.d \
+./timer.d \
+./uart.d \
+./uart_vofa.d 
+
+GEN_OPTS += \
+./device.opt 
+
+OBJS += \
+./delay.o \
+./empty.o \
+./ti_msp_dl_config.o \
+./startup_mspm0g350x_ticlang.o \
+./pid_demo.o \
+./step_motor.o \
+./timer.o \
+./uart.o \
+./uart_vofa.o 
+
+GEN_MISC_FILES += \
+./device.cmd.genlibs \
+./ti_msp_dl_config.h \
+./Event.dot 
+
+OBJS__QUOTED += \
+"delay.o" \
+"empty.o" \
+"ti_msp_dl_config.o" \
+"startup_mspm0g350x_ticlang.o" \
+"pid_demo.o" \
+"step_motor.o" \
+"timer.o" \
+"uart.o" \
+"uart_vofa.o" 
+
+GEN_MISC_FILES__QUOTED += \
+"device.cmd.genlibs" \
+"ti_msp_dl_config.h" \
+"Event.dot" 
+
+C_DEPS__QUOTED += \
+"delay.d" \
+"empty.d" \
+"ti_msp_dl_config.d" \
+"startup_mspm0g350x_ticlang.d" \
+"pid_demo.d" \
+"step_motor.d" \
+"timer.d" \
+"uart.d" \
+"uart_vofa.d" 
+
+GEN_FILES__QUOTED += \
+"device_linker.cmd" \
+"device.opt" \
+"ti_msp_dl_config.c" 
+
+C_SRCS__QUOTED += \
+"../delay.c" \
+"../empty.c" \
+"./ti_msp_dl_config.c" \
+"C:/ti/mspm0_sdk_2_05_01_00/source/ti/devices/msp/m0p/startup_system_files/ticlang/startup_mspm0g350x_ticlang.c" \
+"../pid_demo.c" \
+"../step_motor.c" \
+"../timer.c" \
+"../uart.c" \
+"../uart_vofa.c" 
+
+SYSCFG_SRCS__QUOTED += \
+"../empty.syscfg" 
+
+

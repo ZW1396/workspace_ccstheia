@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "mspm0-modules",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "mspm0-modules",
+                "resourceId": "/mspm0-modules"
+            }
+        },
+        {
+            "name": "05_UART_k230",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "05_UART_k230",
+                "resourceId": "/05_UART_k230"
+            }
+        }
+    ]
+}
