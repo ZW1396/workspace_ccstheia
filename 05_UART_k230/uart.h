@@ -8,7 +8,8 @@ void send_char(UART_Regs *uart, uint8_t data);
 
 //发送字符串
 void send_str(UART_Regs *uart, uint8_t * data);
-
+void uart0_send_char(char ch);
+void uart0_send_string(char* str);
 
 typedef struct {
     uint16_t x;

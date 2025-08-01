@@ -50,6 +50,9 @@ int main(void)
     NVIC_ClearPendingIRQ(UART_0_INST_INT_IRQN);
     //使能定时器中断
     NVIC_EnableIRQ(UART_0_INST_INT_IRQN);
+    NVIC_ClearPendingIRQ(UART_1_INST_INT_IRQN);
+    //使能定时器中断
+    NVIC_EnableIRQ(UART_1_INST_INT_IRQN);
 
 
     pid_Init(); // 初始化PID参数
