@@ -1,20 +1,39 @@
-#ifndef UART_H_
-#define UART_H_
-
+#ifndef UART_H
+#define UART_H
 #include "ti_msp_dl_config.h"
+#include <stdint.h>  // 定义uint8_t等标准类型
+#include <stdbool.h> // 定义bool类型
 
-//发送字符
-void send_char(UART_Regs *uart, uint8_t data);
 
-//发送字符串
-void send_str(UART_Regs *uart, uint8_t * data);
-void uart0_send_char(char ch);
-void uart0_send_string(char* str);
-
+#pragma pack(1)
 typedef struct {
-    uint16_t x;
-    uint16_t y;
-} UART_Data;
+    uint8_t  Head;
+    uint8_t  X_high;
+    uint8_t  X_low;
+    uint8_t  Y_high;
+    uint8_t  Y_low;
+    uint8_t  Checksum;
+    uint8_t  End;
+} TargetFrame;
+#pragma pack()
 
-extern volatile UART_Data uart_data; 
+
+typedef enum {
+    TARGET_IDLE,      // 等待帧头
+    TARGET_HEADER,    // 收到0xAA
+    TARGET_RECEIVING, // 接收数据中
+    TARGET_READY      // 帧接收完成
+} TargetRxState;
+
+// 全局变量声明
+extern volatile TargetRxState rx_state;
+extern volatile TargetFrame rx_frame;
+extern volatile uint8_t rx_bytes_received;
+extern uint16_t target_x;
+extern uint16_t target_y;
+
+// 函数声明
+void UART_RxHandler();
+bool ProcessTargetFrame(void);
+
 #endif

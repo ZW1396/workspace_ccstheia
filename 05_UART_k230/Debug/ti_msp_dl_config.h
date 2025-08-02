@@ -84,16 +84,22 @@ extern "C" {
 #define PWM_0_INST_CLK_FREQ                                              4000000
 /* GPIO defines for channel 0 */
 #define GPIO_PWM_0_C0_PORT                                                 GPIOA
-#define GPIO_PWM_0_C0_PIN                                         DL_GPIO_PIN_10
-#define GPIO_PWM_0_C0_IOMUX                                      (IOMUX_PINCM21)
-#define GPIO_PWM_0_C0_IOMUX_FUNC                    IOMUX_PINCM21_PF_TIMG12_CCP0
+#define GPIO_PWM_0_C0_PIN                                         DL_GPIO_PIN_14
+#define GPIO_PWM_0_C0_IOMUX                                      (IOMUX_PINCM36)
+#define GPIO_PWM_0_C0_IOMUX_FUNC                    IOMUX_PINCM36_PF_TIMG12_CCP0
 #define GPIO_PWM_0_C0_IDX                                    DL_TIMER_CC_0_INDEX
+
+/* Defines for PWM_1 */
+#define PWM_1_INST                                                         TIMG8
+#define PWM_1_INST_IRQHandler                                   TIMG8_IRQHandler
+#define PWM_1_INST_INT_IRQN                                     (TIMG8_INT_IRQn)
+#define PWM_1_INST_CLK_FREQ                                               400000
 /* GPIO defines for channel 1 */
-#define GPIO_PWM_0_C1_PORT                                                 GPIOA
-#define GPIO_PWM_0_C1_PIN                                         DL_GPIO_PIN_25
-#define GPIO_PWM_0_C1_IOMUX                                      (IOMUX_PINCM55)
-#define GPIO_PWM_0_C1_IOMUX_FUNC                    IOMUX_PINCM55_PF_TIMG12_CCP1
-#define GPIO_PWM_0_C1_IDX                                    DL_TIMER_CC_1_INDEX
+#define GPIO_PWM_1_C1_PORT                                                 GPIOB
+#define GPIO_PWM_1_C1_PIN                                          DL_GPIO_PIN_7
+#define GPIO_PWM_1_C1_IOMUX                                      (IOMUX_PINCM24)
+#define GPIO_PWM_1_C1_IOMUX_FUNC                     IOMUX_PINCM24_PF_TIMG8_CCP1
+#define GPIO_PWM_1_C1_IDX                                    DL_TIMER_CC_1_INDEX
 
 
 
@@ -142,36 +148,12 @@ extern "C" {
 
 
 
-/* Port definition for Pin Group STEP_MOTOR */
-#define STEP_MOTOR_PORT                                                  (GPIOB)
+/* Port definition for Pin Group key */
+#define key_PORT                                                         (GPIOA)
 
-/* Defines for IN1: GPIOB.8 with pinCMx 25 on package pin 60 */
-#define STEP_MOTOR_IN1_PIN                                       (DL_GPIO_PIN_8)
-#define STEP_MOTOR_IN1_IOMUX                                     (IOMUX_PINCM25)
-/* Defines for IN2: GPIOB.15 with pinCMx 32 on package pin 3 */
-#define STEP_MOTOR_IN2_PIN                                      (DL_GPIO_PIN_15)
-#define STEP_MOTOR_IN2_IOMUX                                     (IOMUX_PINCM32)
-/* Defines for IN3: GPIOB.17 with pinCMx 43 on package pin 14 */
-#define STEP_MOTOR_IN3_PIN                                      (DL_GPIO_PIN_17)
-#define STEP_MOTOR_IN3_IOMUX                                     (IOMUX_PINCM43)
-/* Defines for IN4: GPIOB.12 with pinCMx 29 on package pin 64 */
-#define STEP_MOTOR_IN4_PIN                                      (DL_GPIO_PIN_12)
-#define STEP_MOTOR_IN4_IOMUX                                     (IOMUX_PINCM29)
-/* Port definition for Pin Group STEP_MOTOR_2 */
-#define STEP_MOTOR_2_PORT                                                (GPIOB)
-
-/* Defines for IN1_2: GPIOB.16 with pinCMx 33 on package pin 4 */
-#define STEP_MOTOR_2_IN1_2_PIN                                  (DL_GPIO_PIN_16)
-#define STEP_MOTOR_2_IN1_2_IOMUX                                 (IOMUX_PINCM33)
-/* Defines for IN2_2: GPIOB.0 with pinCMx 12 on package pin 47 */
-#define STEP_MOTOR_2_IN2_2_PIN                                   (DL_GPIO_PIN_0)
-#define STEP_MOTOR_2_IN2_2_IOMUX                                 (IOMUX_PINCM12)
-/* Defines for IN3_2: GPIOB.6 with pinCMx 23 on package pin 58 */
-#define STEP_MOTOR_2_IN3_2_PIN                                   (DL_GPIO_PIN_6)
-#define STEP_MOTOR_2_IN3_2_IOMUX                                 (IOMUX_PINCM23)
-/* Defines for IN4_2: GPIOB.7 with pinCMx 24 on package pin 59 */
-#define STEP_MOTOR_2_IN4_2_PIN                                   (DL_GPIO_PIN_7)
-#define STEP_MOTOR_2_IN4_2_IOMUX                                 (IOMUX_PINCM24)
+/* Defines for PIN_0: GPIOA.10 with pinCMx 21 on package pin 56 */
+#define key_PIN_0_PIN                                           (DL_GPIO_PIN_10)
+#define key_PIN_0_IOMUX                                          (IOMUX_PINCM21)
 
 /* clang-format on */
 
@@ -180,6 +162,7 @@ void SYSCFG_DL_initPower(void);
 void SYSCFG_DL_GPIO_init(void);
 void SYSCFG_DL_SYSCTL_init(void);
 void SYSCFG_DL_PWM_0_init(void);
+void SYSCFG_DL_PWM_1_init(void);
 void SYSCFG_DL_TIMER_0_init(void);
 void SYSCFG_DL_UART_0_init(void);
 void SYSCFG_DL_UART_1_init(void);

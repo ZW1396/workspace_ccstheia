@@ -9,12 +9,12 @@ SYSCFG_SRCS += \
 ../empty.syscfg 
 
 C_SRCS += \
+../PID.c \
 ../delay.c \
 ../empty.c \
 ./ti_msp_dl_config.c \
 C:/ti/mspm0_sdk_2_05_01_00/source/ti/devices/msp/m0p/startup_system_files/ticlang/startup_mspm0g350x_ticlang.c \
-../pid_demo.c \
-../step_motor.c \
+../sover.c \
 ../timer.c \
 ../uart.c 
 
@@ -27,12 +27,12 @@ GEN_FILES += \
 ./ti_msp_dl_config.c 
 
 C_DEPS += \
+./PID.d \
 ./delay.d \
 ./empty.d \
 ./ti_msp_dl_config.d \
 ./startup_mspm0g350x_ticlang.d \
-./pid_demo.d \
-./step_motor.d \
+./sover.d \
 ./timer.d \
 ./uart.d 
 
@@ -40,12 +40,12 @@ GEN_OPTS += \
 ./device.opt 
 
 OBJS += \
+./PID.o \
 ./delay.o \
 ./empty.o \
 ./ti_msp_dl_config.o \
 ./startup_mspm0g350x_ticlang.o \
-./pid_demo.o \
-./step_motor.o \
+./sover.o \
 ./timer.o \
 ./uart.o 
 
@@ -55,12 +55,12 @@ GEN_MISC_FILES += \
 ./Event.dot 
 
 OBJS__QUOTED += \
+"PID.o" \
 "delay.o" \
 "empty.o" \
 "ti_msp_dl_config.o" \
 "startup_mspm0g350x_ticlang.o" \
-"pid_demo.o" \
-"step_motor.o" \
+"sover.o" \
 "timer.o" \
 "uart.o" 
 
@@ -70,12 +70,12 @@ GEN_MISC_FILES__QUOTED += \
 "Event.dot" 
 
 C_DEPS__QUOTED += \
+"PID.d" \
 "delay.d" \
 "empty.d" \
 "ti_msp_dl_config.d" \
 "startup_mspm0g350x_ticlang.d" \
-"pid_demo.d" \
-"step_motor.d" \
+"sover.d" \
 "timer.d" \
 "uart.d" 
 
@@ -85,12 +85,12 @@ GEN_FILES__QUOTED += \
 "ti_msp_dl_config.c" 
 
 C_SRCS__QUOTED += \
+"../PID.c" \
 "../delay.c" \
 "../empty.c" \
 "./ti_msp_dl_config.c" \
 "C:/ti/mspm0_sdk_2_05_01_00/source/ti/devices/msp/m0p/startup_system_files/ticlang/startup_mspm0g350x_ticlang.c" \
-"../pid_demo.c" \
-"../step_motor.c" \
+"../sover.c" \
 "../timer.c" \
 "../uart.c" 
 

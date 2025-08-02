@@ -11,9 +11,9 @@
  */
 const GPIO   = scripting.addModule("/ti/driverlib/GPIO", {}, false);
 const GPIO1  = GPIO.addInstance();
-const GPIO2  = GPIO.addInstance();
 const PWM    = scripting.addModule("/ti/driverlib/PWM", {}, false);
 const PWM1   = PWM.addInstance();
+const PWM2   = PWM.addInstance();
 const SYSCTL = scripting.addModule("/ti/driverlib/SYSCTL");
 const TIMER  = scripting.addModule("/ti/driverlib/TIMER", {}, false);
 const TIMER1 = TIMER.addInstance();
@@ -24,41 +24,35 @@ const UART2  = UART.addInstance();
 /**
  * Write custom configuration values to the imported modules.
  */
-GPIO1.$name                         = "STEP_MOTOR";
-GPIO1.associatedPins.create(4);
-GPIO1.associatedPins[0].$name       = "IN1";
-GPIO1.associatedPins[0].pin.$assign = "PB8";
-GPIO1.associatedPins[1].$name       = "IN2";
-GPIO1.associatedPins[1].pin.$assign = "PB15";
-GPIO1.associatedPins[2].$name       = "IN3";
-GPIO1.associatedPins[2].pin.$assign = "PB17";
-GPIO1.associatedPins[3].$name       = "IN4";
-GPIO1.associatedPins[3].pin.$assign = "PB12";
+GPIO1.$name                         = "key";
+GPIO1.associatedPins[0].$name       = "PIN_0";
+GPIO1.associatedPins[0].ioStructure = "HD";
 
 const Board = scripting.addModule("/ti/driverlib/Board", {}, false);
 
-GPIO2.$name                         = "STEP_MOTOR_2";
-GPIO2.associatedPins.create(4);
-GPIO2.associatedPins[0].$name       = "IN1_2";
-GPIO2.associatedPins[0].pin.$assign = "PB16";
-GPIO2.associatedPins[1].$name       = "IN2_2";
-GPIO2.associatedPins[1].pin.$assign = "PB0";
-GPIO2.associatedPins[2].$name       = "IN3_2";
-GPIO2.associatedPins[2].pin.$assign = "PB6";
-GPIO2.associatedPins[3].$name       = "IN4_2";
-GPIO2.associatedPins[3].pin.$assign = "PB7";
+PWM1.$name                      = "PWM_0";
+PWM1.clockDivider               = 8;
+PWM1.timerCount                 = 80000;
+PWM1.pwmMode                    = "EDGE_ALIGN_UP";
+PWM1.ccIndex                    = [0];
+PWM1.PWM_CHANNEL_0.$name        = "ti_driverlib_pwm_PWMTimerCC0";
+PWM1.PWM_CHANNEL_0.ccValue      = 3999;
+PWM1.PWM_CHANNEL_0.dutyCycle    = 5;
+PWM1.ccp0PinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric4";
+PWM1.peripheral.$assign         = "TIMG12";
+PWM1.peripheral.ccp0Pin.$assign = "PA14";
 
-PWM1.$name                   = "PWM_0";
-PWM1.clockDivider            = 8;
-PWM1.timerCount              = 80000;
-PWM1.timerStartTimer         = true;
-PWM1.peripheral.$assign      = "TIMG12";
-PWM1.PWM_CHANNEL_0.$name     = "ti_driverlib_pwm_PWMTimerCC0";
-PWM1.PWM_CHANNEL_0.dutyCycle = 2.5;
-PWM1.PWM_CHANNEL_1.$name     = "ti_driverlib_pwm_PWMTimerCC1";
-PWM1.PWM_CHANNEL_1.dutyCycle = 7.5;
-PWM1.ccp0PinConfig.$name     = "ti_driverlib_gpio_GPIOPinGeneric4";
-PWM1.ccp1PinConfig.$name     = "ti_driverlib_gpio_GPIOPinGeneric5";
+PWM2.$name                      = "PWM_1";
+PWM2.clockDivider               = 8;
+PWM2.timerCount                 = 8000;
+PWM2.ccIndex                    = [1];
+PWM2.pwmMode                    = "EDGE_ALIGN_UP";
+PWM2.clockPrescale              = 10;
+PWM2.ccp1PinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric5";
+PWM2.peripheral.$assign         = "TIMG8";
+PWM2.peripheral.ccp1Pin.$assign = "PB7";
+PWM2.PWM_CHANNEL_1.$name        = "ti_driverlib_pwm_PWMTimerCC1";
+PWM2.PWM_CHANNEL_1.dutyCycle    = 5;
 
 SYSCTL.forceDefaultClkConfig = true;
 
@@ -88,13 +82,12 @@ UART2.rxPinConfig.$name = "ti_driverlib_gpio_GPIOPinGeneric3";
  * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
  * re-solve from scratch.
  */
-Board.peripheral.$suggestSolution          = "DEBUGSS";
-Board.peripheral.swclkPin.$suggestSolution = "PA20";
-Board.peripheral.swdioPin.$suggestSolution = "PA19";
-PWM1.peripheral.ccp0Pin.$suggestSolution   = "PA10";
-PWM1.peripheral.ccp1Pin.$suggestSolution   = "PA25";
-SYSCTL.peripheral.$suggestSolution         = "SYSCTL";
-UART1.peripheral.$suggestSolution          = "UART0";
-UART2.peripheral.$suggestSolution          = "UART1";
-UART2.peripheral.rxPin.$suggestSolution    = "PA18";
-UART2.peripheral.txPin.$suggestSolution    = "PA17";
+GPIO1.associatedPins[0].pin.$suggestSolution = "PA10";
+Board.peripheral.$suggestSolution            = "DEBUGSS";
+Board.peripheral.swclkPin.$suggestSolution   = "PA20";
+Board.peripheral.swdioPin.$suggestSolution   = "PA19";
+SYSCTL.peripheral.$suggestSolution           = "SYSCTL";
+UART1.peripheral.$suggestSolution            = "UART0";
+UART2.peripheral.$suggestSolution            = "UART1";
+UART2.peripheral.rxPin.$suggestSolution      = "PA18";
+UART2.peripheral.txPin.$suggestSolution      = "PA17";

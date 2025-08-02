@@ -1,61 +1,27 @@
-#include "ti_msp_dl_config.h"
-#include "step_motor.h"
-#include "pid_demo.h"
 #include "uart.h"
-extern struct STEP_MOTOR step_motor_lr;
-extern struct STEP_MOTOR step_motor_ud;
-extern volatile UART_Data uart_data; 
-PID_T g_tXPID = {-0.07, 0,0,160,0,0,100,0,0,0,0,0,0}; // x轴PID
-PID_T g_tYPID = {0.05, 0,0,120,0,0,100,0,0,0,0,0,0}; // y轴PID
-char buf[35] = {'\0'};
-int count = 0;
-void pid_out_limit(PID_T * _tpPID);
+#include "ti_msp_dl_config.h"
+#include "PID.h"
+#include "sover.h"
+// 全局变量定义
+double duty_x = 0, duty_y = 0;
+PIDController FollowPID_X = {0.0001,0.0001,0.0001,160,0,0,0};
+PIDController FollowPID_Y = {-0.0001,-0.0001,-0.0001,120,0,0,0};
 
-void pid_closeloop_motor(float _left_target, float _right_target);
-void TIMG0_IRQHandler()
-{
-    switch (DL_TimerG_getPendingInterrupt(TIMER_0_INST)) {
-        case DL_TIMER_IIDX_ZERO:
-        // count--;
-        // if(count<0)
-        // {
-        // sprintf(buf,"%.2f,%.2f\r\n",
-        // g_tXPID.out,g_tYPID.out);
-        // uart0_send_string(buf);
-        // count = 500;
-        // }
-        count++;
-        if(count % 50 == 0){
-        g_tXPID.current = uart_data.x;
-        g_tYPID.current = uart_data.y;
-        pid_closeloop_motor(g_tXPID.current, g_tYPID.current);
-        step_motor_lr.remain_steps=g_tXPID.out;
-        step_motor_ud.remain_steps=g_tYPID.out;
-        count = 0;
-        }
+void TIMG0_IRQHandler(void) {
+    if(DL_TimerG_getPendingInterrupt(TIMER_0_INST) == DL_TIMER_IIDX_ZERO) {
+        extern double x, y;  // 声明外部变量
+        
+        duty_x = PID_Update(&FollowPID_X, FollowPID_X.setpoint, x);
+        duty_y = PID_Update(&FollowPID_Y, FollowPID_Y.setpoint, y);
 
-        if(step_motor_lr.remain_steps > 0)
-        {
-            step(&step_motor_lr, 1);
-            step_motor_lr.remain_steps --;
-        }
-        else if(step_motor_lr.remain_steps < 0)
-        {
-            step(&step_motor_lr, -1);
-            step_motor_lr.remain_steps ++;
-        }
-        if(step_motor_ud.remain_steps > 0)
-        {
-            step(&step_motor_ud, 1);
-            step_motor_ud.remain_steps --;
-        }
-        else if(step_motor_ud.remain_steps < 0)
-        {
-            step(&step_motor_ud, -1);
-            step_motor_ud.remain_steps ++;
-        }
-        break;
-        default:break;
-    
+     
+
+        duty_y=duty_y+0.075;
+        duty_x=duty_x+0.075;
+        duty_x = (duty_x > 0.125) ? 0.125 : (duty_x < 0.025) ? 0.025 : duty_x;
+        duty_y = (duty_y > 0.125) ? 0.125 : (duty_y < 0.025) ? 0.025 : duty_y;
+        // set_duty(duty_y, 1);
+        // set_duty(duty_x, 0);
+
     }
 }

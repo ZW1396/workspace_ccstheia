@@ -1,15 +1,6 @@
 #include "uart.h"
 #include "ti_msp_dl_config.h"
-#include "step_motor.h"
-#include "pid_demo.h"
 
-
-
-volatile uint8_t rx_order[9];
-volatile uint8_t pt = 0;
-volatile uint8_t frame_started = 0;
-volatile UART_Data uart_data = {0};
-uint8_t uart_test =0;
 
 //串口发送单个字符
 void uart0_send_char(char ch)
@@ -48,47 +39,96 @@ void send_str(UART_Regs *uart, uint8_t * data)
     }
 }
 
-void UART0_rx_dataframe() {
-    uint8_t rx_data = DL_UART_receiveData(UART_0_INST);
-    
-    // 直接按顺序填充到 rx_order，不跳过帧头
-    if (pt < 9) {
-        rx_order[pt] = rx_data;
-        pt++;
-    } else {
-        pt = 0;  // 缓冲区满后重置
-    }
-    
-    // 检查是否收到完整帧（0xAA 0xAA ... 0xFF 0xFF）
-    if (pt == 9) {
-        // 验证帧头和帧尾
-        if (rx_order[0] == 0xAA && rx_order[1] == 0xAA && 
-            rx_order[7] == 0xFF && rx_order[8] == 0xFF) {
-            // 计算校验和（假设校验和是 rx_order[2]~rx_order[5] 的和）
-            uint8_t checksum = (rx_order[2] + rx_order[3] + rx_order[4] + rx_order[5]) % 256;
-            if (checksum == rx_order[6]) {
-                // 解析数据（高位在前）
-                uart_data.x = (rx_order[2] << 8) | rx_order[3];  // rx_order[2]是高位
-                uart_data.y = (rx_order[4] << 8) | rx_order[5];  // rx_order[4]是高位
+// 全局变量
+volatile TargetRxState rx_state = TARGET_IDLE;
+volatile TargetFrame rx_frame;
+volatile uint8_t rx_bytes_received = 0;
+uint16_t target_x = 0;
+uint16_t target_y = 0;
+uint8_t byte = 0;
+int a = 0;
+/**
+ * @brief UART接收中断服务函数（目标值专用）
+ * @param uart UART外设指针
+ * 
+ * 状态转移逻辑：
+ * IDLE → HEADER (0xAA) → RECEIVING (收6字节) → READY
+ * 任何错误都会复位到IDLE状态
+ */
+
+void UART_RxHandler() {
+    uint8_t byte = DL_UART_Main_receiveData(UART_0_INST);
+    a += 1;
+    switch(rx_state) {
+        case TARGET_IDLE:
+            if(byte == 0xAA) {
+                rx_state = TARGET_HEADER;
+                rx_bytes_received = 0;
+                ((uint8_t*)&rx_frame)[rx_bytes_received++] = byte;
             }
-        }
-        pt = 0;  // 处理完成后重置指针
+            break;
+            
+        case TARGET_HEADER:
+        case TARGET_RECEIVING:
+            ((uint8_t*)&rx_frame)[rx_bytes_received++] = byte;
+            if(rx_bytes_received >= sizeof(TargetFrame)) {
+                rx_state = TARGET_READY;
+            } else {
+                rx_state = TARGET_RECEIVING;
+            }
+            break;
+            
+        default:
+            rx_state = TARGET_IDLE;
+            break;
     }
+}
+
+/**
+ * @brief 处理目标值帧
+ * @return bool  true:有效目标值 false:无效帧
+ * 
+ * 校验流程：
+ * 1. 检查帧尾(0xFF)
+ * 2. 验证校验和(X^Y)
+ */
+bool ProcessTargetFrame(void) {
+    if(rx_state != TARGET_READY) return false;
+    
+    /* 帧尾验证 */
+    if(rx_frame.End != 0xFF) {
+        rx_state = TARGET_IDLE;
+        return false;
+    }
+    
+    /* 校验和验证（与Python发送端完全一致） */
+    uint8_t calc_checksum = (rx_frame.X_high ^ rx_frame.X_low) ^ 
+                           (rx_frame.Y_high ^ rx_frame.Y_low);
+    
+    if(calc_checksum != rx_frame.Checksum) {
+        rx_state = TARGET_IDLE;
+        return false;
+    }
+    
+    /* 组合成16位坐标（大端序转主机序） */
+    target_x = (rx_frame.X_high << 8) | rx_frame.X_low;
+    target_y = (rx_frame.Y_high << 8) | rx_frame.Y_low;
+    
+
+    
+    rx_state = TARGET_IDLE;
+    return true;
 }
 
 
 
-void UART_0_INST_IRQHandler(void)
-{
-    //如果产生了串口中断
-    switch( DL_UART_getPendingInterrupt(UART_0_INST) )
-    {
-        case DL_UART_IIDX_RX://如果是接收中断
-            UART0_rx_dataframe();
-
+void UART_0_INST_IRQHandler(void) {
+    switch(DL_UART_getPendingInterrupt(UART_0_INST)) {
+        case DL_UART_IIDX_RX:
+            UART_RxHandler();
+          
             break;
-
-        default://其他的串口中断
+        default:
             break;
     }
 }
